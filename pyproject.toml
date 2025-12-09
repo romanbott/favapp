@@ -1,0 +1,30 @@
+[project]
+name = "fyvapp"
+version = "0.1.0"
+description = "App para clasificación de imágenes de frutas y verduras."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pillow",
+    "streamlit",
+    "torch",
+    "torchvision",
+]
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cpu" },
+]
+torchvision = [
+  { index = "pytorch-cpu" },
+]
+
+
+[tool.uv]
+required-environments = "sys_platform == 'linux' and platform_machine == 'x86_64'"
+
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
